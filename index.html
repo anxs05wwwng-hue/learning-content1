@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FuturePath | ค้นหาสายเรียนที่ใช่ สู่อนาคตที่ชอบ</title>
+    
+    <!-- Google Fonts: Kanit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Kanit', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#4F46E5', // Indigo 600
+                        secondary: '#10B981', // Emerald 500
+                        dark: '#1E293B', // Slate 800
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Animations & Styles */
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        .option-btn.selected {
+            background-color: #4F46E5;
+            color: white;
+            border-color: #4F46E5;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased overflow-x-hidden">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 glass-nav transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center cursor-pointer" onclick="window.scrollTo(0,0)">
+                    <i class="fa-solid fa-graduation-cap text-primary text-3xl mr-2"></i>
+                    <span class="font-bold text-2xl tracking-tight text-dark">Future<span class="text-primary">Path</span></span>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="#home" class="text-slate-600 hover:text-primary font-medium transition-colors">หน้าแรก</a>
+                    <a href="#importance" class="text-slate-600 hover:text-primary font-medium transition-colors">ทำไมต้องเลือกให้ดี?</a>
+                    <a href="#paths" class="text-slate-600 hover:text-primary font-medium transition-colors">สายการเรียนต่างๆ</a>
+                    <a href="#quiz" class="bg-primary text-white px-5 py-2 rounded-full font-medium hover:bg-indigo-700 transition-colors shadow-md hover:shadow-lg">แบบทดสอบค้นหาตัวเอง</a>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-slate-600 hover:text-primary focus:outline-none p-2">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 absolute w-full shadow-lg">
+            <div class="px-4 pt-2 pb-6 space-y-1">
+                <a href="#home" class="block px-3 py-3 text-base font-medium text-slate-700 hover:text-primary hover:bg-slate-50 rounded-md">หน้าแรก</a>
+                <a href="#importance" class="block px-3 py-3 text-base font-medium text-slate-700 hover:text-primary hover:bg-slate-50 rounded-md">ทำไมต้องเลือกให้ดี?</a>
+                <a href="#paths" class="block px-3 py-3 text-base font-medium text-slate-700 hover:text-primary hover:bg-slate-50 rounded-md">สายการเรียนต่างๆ</a>
+                <a href="#quiz" class="block px-3 py-3 mt-4 text-base font-medium text-white bg-primary hover:bg-indigo-700 rounded-md text-center">แบบทดสอบค้นหาตัวเอง</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80" alt="Students" class="w-full h-full object-cover opacity-20">
+            <div class="absolute inset-0 bg-gradient-to-r from-white via-white/90 to-transparent"></div>
+        </div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="max-w-2xl">
+                <div class="inline-block px-4 py-1.5 rounded-full bg-indigo-100 text-primary font-semibold text-sm mb-6">
+                    <i class="fa-solid fa-compass mr-2"></i> เข็มทิศการศึกษา
+                </div>
+                <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold text-dark leading-tight mb-6">
+                    ค้นหาสายเรียนที่ใช่ <br>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-emerald-500">สู่อนาคตที่ชอบ</span>
+                </h1>
+                <p class="text-lg md:text-xl text-slate-600 mb-10 leading-relaxed">
+                    ก้าวแรกที่สำคัญที่สุดคือการรู้จักตัวเอง เว็บไซต์นี้จะช่วยแนะนำข้อมูลสายการเรียนต่างๆ และมีแบบทดสอบเพื่อค้นหาเส้นทางที่เหมาะสมกับศักยภาพและความชอบของคุณ
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <a href="#quiz" class="bg-primary text-white text-center px-8 py-4 rounded-xl font-semibold hover:bg-indigo-700 transition-all shadow-lg hover:shadow-indigo-500/30 flex items-center justify-center">
+                        <i class="fa-solid fa-clipboard-list mr-2"></i> ทำแบบทดสอบเลย
+                    </a>
+                    <a href="#paths" class="bg-white text-slate-700 border border-slate-200 text-center px-8 py-4 rounded-xl font-semibold hover:bg-slate-50 transition-all flex items-center justify-center">
+                        ศึกษาข้อมูลสายเรียน
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Importance Section -->
+    <section id="importance" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-dark mb-4">ทำไมการเลือกสายเรียนถึงสำคัญ?</h2>
+                <p class="text-slate-600 text-lg">การตัดสินใจในวันนี้ คือการกำหนดทิศทางอาชีพและความสุขในการทำงานในอนาคตของคุณ</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Feature 1 -->
+                <div class="bg-slate-50 p-8 rounded-2xl text-center card-hover transition-all duration-300 border border-slate-100">
+                    <div class="w-16 h-16 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center text-2xl mx-auto mb-6">
+                        <i class="fa-solid fa-clock"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-dark">ประหยัดเวลา</h3>
+                    <p class="text-slate-600">การเรียนในสิ่งที่ใช่ตั้งแต่แรก ช่วยลดความเสี่ยงในการต้องซิ่ว หรือเปลี่ยนสายเรียนกลางคัน ซึ่งทำให้เสียทั้งเวลาและค่าใช้จ่าย</p>
+                </div>
+                
+                <!-- Feature 2 -->
+                <div class="bg-slate-50 p-8 rounded-2xl text-center card-hover transition-all duration-300 border border-slate-100">
+                    <div class="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center text-2xl mx-auto mb-6">
+                        <i class="fa-solid fa-face-smile-beam"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-dark">เรียนอย่างมีความสุข</h3>
+                    <p class="text-slate-600">เมื่อได้เรียนในสิ่งที่ถนัดและสนใจ คุณจะมีแรงจูงใจในการตื่นไปเรียนทุกวัน และสามารถทำความเข้าใจเนื้อหาได้ดีกว่า</p>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="bg-slate-50 p-8 rounded-2xl text-center card-hover transition-all duration-300 border border-slate-100">
+                    <div class="w-16 h-16 bg-purple-100 text-purple-600 rounded-full flex items-center justify-center text-2xl mx-auto mb-6">
+                        <i class="fa-solid fa-rocket"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-dark">ต่อยอดสู่อาชีพที่ฝัน</h3>
+                    <p class="text-slate-600">สายการเรียนในระดับมัธยมหรือปวช. เป็นรากฐานสำคัญที่ส่งผลโดยตรงต่อการเลือกคณะในมหาวิทยาลัยและสายอาชีพในอนาคต</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Study Paths Section -->
+    <section id="paths" class="py-20 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-12">
+                <div class="max-w-2xl">
+                    <h2 class="text-3xl md:text-4xl font-bold text-dark mb-4">รู้จักสายการเรียนหลัก</h2>
+                    <p class="text-slate-600 text-lg">มาทำความรู้จักจุดเด่นของแต่ละสาย เพื่อดูว่าแบบไหนที่ตรงกับตัวตนของคุณมากที่สุด</p>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Path 1: Science -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 card-hover group border border-slate-100">
+                    <div class="h-48 bg-blue-600 relative overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Science" class="w-full h-full object-cover opacity-50 group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <i class="fa-solid fa-flask text-white text-5xl drop-shadow-md"></i>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-dark mb-2">วิทย์ - คณิต</h3>
+                        <p class="text-slate-600 text-sm mb-4 line-clamp-3">เน้นวิชาฟิสิกส์ เคมี ชีววิทยา และคณิตศาสตร์ขั้นสูง เหมาะสำหรับคนที่ชอบการทดลอง มีเหตุผล มีตรรกะในการแก้ปัญหา</p>
+                        <div class="border-t border-slate-100 pt-4 mt-4">
+                            <p class="text-xs text-slate-500 font-medium mb-2">อาชีพที่รองรับ:</p>
+                            <p class="text-sm font-semibold text-primary">แพทย์, วิศวกร, นักวิจัย, โปรแกรมเมอร์</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Path 2: Arts-Math -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 card-hover group border border-slate-100">
+                    <div class="h-48 bg-emerald-600 relative overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Arts-Math" class="w-full h-full object-cover opacity-50 group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <i class="fa-solid fa-chart-pie text-white text-5xl drop-shadow-md"></i>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-dark mb-2">ศิลป์ - คำนวณ</h3>
+                        <p class="text-slate-600 text-sm mb-4 line-clamp-3">ผสมผสานระหว่างคณิตศาสตร์พื้นฐานถึงปานกลาง กับภาษาต่างประเทศ เหมาะกับคนที่ชอบการจัดการ ตัวเลข และการสื่อสาร</p>
+                        <div class="border-t border-slate-100 pt-4 mt-4">
+                            <p class="text-xs text-slate-500 font-medium mb-2">อาชีพที่รองรับ:</p>
+                            <p class="text-sm font-semibold text-emerald-600">นักบัญชี, นักบริหาร, นักการตลาด, เศรษฐศาสตร์</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Path 3: Arts-Language -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 card-hover group border border-slate-100">
+                    <div class="h-48 bg-rose-500 relative overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1519802772250-a52a9af0eacb?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Arts-Language" class="w-full h-full object-cover opacity-50 group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <i class="fa-solid fa-earth-americas text-white text-5xl drop-shadow-md"></i>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-dark mb-2">ศิลป์ - ภาษา</h3>
+                        <p class="text-slate-600 text-sm mb-4 line-clamp-3">เน้นการเรียนภาษาที่ 2 และ 3 รวมถึงประวัติศาสตร์ วัฒนธรรม เหมาะกับผู้ที่มีใจรักในการสื่อสาร กล้าแสดงออก และเปิดรับวัฒนธรรมใหม่ๆ</p>
+                        <div class="border-t border-slate-100 pt-4 mt-4">
+                            <p class="text-xs text-slate-500 font-medium mb-2">อาชีพที่รองรับ:</p>
+                            <p class="text-sm font-semibold text-rose-500">มัคคุเทศก์, นักแปล, แอร์โฮสเตส, นักการทูต</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Path 4: Vocational -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 card-hover group border border-slate-100">
+                    <div class="h-48 bg-amber-500 relative overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Vocational" class="w-full h-full object-cover opacity-50 group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <i class="fa-solid fa-screwdriver-wrench text-white text-5xl drop-shadow-md"></i>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-dark mb-2">สายอาชีพ (ปวช./ปวส.)</h3>
+                        <p class="text-slate-600 text-sm mb-4 line-clamp-3">เน้นการลงมือปฏิบัติจริง เรียนรู้ทักษะเฉพาะทางพร้อมสำหรับการทำงานทันที มีหลากหลายสาขา เช่น ช่างอุตสาหกรรม พาณิชยกรรม คหกรรม</p>
+                        <div class="border-t border-slate-100 pt-4 mt-4">
+                            <p class="text-xs text-slate-500 font-medium mb-2">อาชีพที่รองรับ:</p>
+                            <p class="text-sm font-semibold text-amber-600">ช่างเทคนิค, เชฟ, นักออกแบบกราฟิก, เจ้าของธุรกิจ</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Quiz Section -->
+    <section id="quiz" class="py-24 bg-white relative overflow-hidden">
+        <!-- Decorative elements -->
+        <div class="absolute top-0 right-0 -mr-20 -mt-20 w-64 h-64 rounded-full bg-primary/5 blur-3xl"></div>
+        <div class="absolute bottom-0 left-0 -ml-20 -mb-20 w-80 h-80 rounded-full bg-secondary/5 blur-3xl"></div>
+
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-12">
+                <span class="text-primary font-bold tracking-wider uppercase text-sm mb-2 block">Interactive Quiz</span>
+                <h2 class="text-3xl md:text-4xl font-bold text-dark mb-4">สายไหนที่ใช่สำหรับคุณ?</h2>
+                <p class="text-slate-600">ทำแบบทดสอบสั้นๆ 5 ข้อ เพื่อค้นหาแนวทางที่เหมาะสมกับตัวตนและความชอบของคุณที่สุด</p>
+            </div>
+
+            <!-- Quiz Container -->
+            <div class="bg-white rounded-3xl shadow-xl border border-slate-100 p-6 md:p-10" id="quiz-container">
+                
+                <!-- Progress Bar -->
+                <div class="mb-8">
+                    <div class="flex justify-between text-sm font-medium text-slate-500 mb-2">
+                        <span id="quiz-progress-text">คำถามที่ 1 จาก 5</span>
+                        <span id="quiz-percentage">20%</span>
+                    </div>
+                    <div class="w-full bg-slate-100 rounded-full h-2.5">
+                        <div class="bg-primary h-2.5 rounded-full transition-all duration-500" id="quiz-progress-bar" style="width: 20%"></div>
+                    </div>
+                </div>
+
+                <!-- Question Area -->
+                <div id="question-area" class="min-h-[250px]">
+                    <h3 class="text-2xl font-bold text-dark mb-6" id="question-text">เวลาว่างคุณมักจะชอบทำกิจกรรมแบบไหนมากที่สุด?</h3>
+                    
+                    <div class="space-y-3" id="options-container">
+                        <!-- Options injected by JS -->
+                    </div>
+                </div>
+
+                <!-- Navigation Buttons -->
+                <div class="mt-8 flex justify-between items-center border-t border-slate-100 pt-6">
+                    <button id="prev-btn" class="px-6 py-2 text-slate-500 hover:text-dark font-medium transition-colors hidden">
+                        <i class="fa-solid fa-arrow-left mr-2"></i> ข้อก่อนหน้า
+                    </button>
+                    <button id="next-btn" class="ml-auto px-8 py-3 bg-primary text-white rounded-xl font-semibold hover:bg-indigo-700 transition-colors shadow-md disabled:opacity-50 disabled:cursor-not-allowed">
+                        ข้อต่อไป <i class="fa-solid fa-arrow-right ml-2"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Result Area (Hidden initially) -->
+            <div id="result-area" class="hidden bg-white rounded-3xl shadow-xl border border-slate-100 p-8 md:p-12 text-center relative overflow-hidden">
+                <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-primary to-secondary"></div>
+                
+                <div class="w-24 h-24 bg-indigo-50 rounded-full flex items-center justify-center mx-auto mb-6 text-4xl" id="result-icon">
+                    🎯
+                </div>
+                
+                <h3 class="text-xl font-medium text-slate-500 mb-2">สายการเรียนที่เหมาะกับคุณคือ...</h3>
+                <h2 class="text-4xl font-bold text-dark mb-4" id="result-title">วิทย์ - คณิต</h2>
+                <p class="text-lg text-slate-600 mb-8 max-w-2xl mx-auto" id="result-desc">
+                    คุณเป็นคนมีเหตุผล ชอบตั้งคำถามและหาคำตอบด้วยกระบวนการคิดวิเคราะห์ คุณเหมาะมากกับการเรียนสายนี้ที่จะช่วยต่อยอดทักษะการคำนวณและตรรกะของคุณ
+                </p>
+                
+                <div class="bg-slate-50 rounded-xl p-6 mb-8 text-left">
+                    <h4 class="font-bold text-dark mb-3"><i class="fa-solid fa-lightbulb text-amber-500 mr-2"></i> คำแนะนำเพิ่มเติม:</h4>
+                    <p class="text-slate-600 text-sm" id="result-advice">
+                        ลองหาค่ายวิชาการ หรือการแข่งขันโครงงานวิทยาศาสตร์ เพื่อค้นหาความชอบเฉพาะทางของตัวเองให้ชัดเจนยิ่งขึ้น
+                    </p>
+                </div>
+
+                <button id="restart-btn" class="px-8 py-3 bg-white border-2 border-primary text-primary rounded-xl font-semibold hover:bg-indigo-50 transition-colors">
+                    <i class="fa-solid fa-rotate-right mr-2"></i> ทำแบบทดสอบอีกครั้ง
+                </button>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-slate-300 py-12 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-3 gap-8 mb-8 border-b border-slate-700 pb-8">
+                <div>
+                    <div class="flex items-center mb-4">
+                        <i class="fa-solid fa-graduation-cap text-primary text-2xl mr-2"></i>
+                        <span class="font-bold text-xl text-white">Future<span class="text-primary">Path</span></span>
+                    </div>
+                    <p class="text-sm text-slate-400 max-w-xs">เว็บไซต์เพื่อการแนะแนวการศึกษา ช่วยให้นักเรียนมัธยมค้นพบศักยภาพและเส้นทางที่ใช่สำหรับตัวเอง</p>
+                </div>
+                <div>
+                    <h4 class="text-white font-semibold mb-4">เมนูรวดเร็ว</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#home" class="hover:text-primary transition-colors">หน้าแรก</a></li>
+                        <li><a href="#importance" class="hover:text-primary transition-colors">ความสำคัญ</a></li>
+                        <li><a href="#paths" class="hover:text-primary transition-colors">สายการเรียน</a></li>
+                        <li><a href="#quiz" class="hover:text-primary transition-colors">แบบทดสอบ</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-semibold mb-4">ติดต่อ / สอบถามเพิ่มเติม</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li class="flex items-center"><i class="fa-solid fa-envelope mr-3 text-slate-500"></i> guidance@futurepath.ac.th</li>
+                        <li class="flex items-center"><i class="fa-solid fa-phone mr-3 text-slate-500"></i> 02-123-4567</li>
+                        <li class="flex items-center mt-4 space-x-4">
+                            <a href="#" class="text-slate-400 hover:text-white text-lg"><i class="fa-brands fa-facebook"></i></a>
+                            <a href="#" class="text-slate-400 hover:text-white text-lg"><i class="fa-brands fa-twitter"></i></a>
+                            <a href="#" class="text-slate-400 hover:text-white text-lg"><i class="fa-brands fa-line"></i></a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="text-center text-sm text-slate-500">
+                &copy; 2026 FuturePath Educational Guidance. All rights reserved. (Demo Template)
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive Javascript Logic -->
+    <script>
+        // 1. Mobile Menu Toggle Logic
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+        const navLinks = menu.querySelectorAll('a');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu when clicking a link
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                menu.classList.add('hidden');
+            });
+        });
+
+        // Navbar blur effect on scroll
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 10) {
+                nav.classList.add('shadow-sm');
+            } else {
+                nav.classList.remove('shadow-sm');
+            }
+        });
+
+        // 2. Interactive Quiz Logic
+        const quizData = [
+            {
+                question: "ในเวลาว่าง คุณมักจะเพลิดเพลินกับการทำสิ่งใดมากที่สุด?",
+                options: [
+                    { text: "อ่านหนังสือสารคดี ทดลองสิ่งใหม่ๆ หรือเล่นเกมแนววางแผน", type: "sci" },
+                    { text: "จัดการรายรับรายจ่าย วางแผนกิจกรรม หรือเล่นบอร์ดเกมเกี่ยวกับการค้า", type: "artMath" },
+                    { text: "ดูซีรีส์ต่างประเทศ ฟังเพลงสากล หรือพูดคุยกับเพื่อนใหม่ๆ", type: "artLang" },
+                    { text: "ซ่อมแซมของใช้ ประดิษฐ์สิ่งของ หรือทำอาหาร/ทำขนม", type: "voc" }
+                ]
+            },
+            {
+                question: "วิชาใดในโรงเรียนที่คุณทำคะแนนได้ดี หรือรู้สึกว่าเรียนแล้วเข้าใจง่ายที่สุด?",
+                options: [
+                    { text: "วิทยาศาสตร์ (เคมี, ชีวะ, ฟิสิกส์)", type: "sci" },
+                    { text: "คณิตศาสตร์ (สถิติ, พีชคณิต)", type: "artMath" },
+                    { text: "ภาษาอังกฤษ หรือภาษาที่สาม", type: "artLang" },
+                    { text: "วิชาการงานอาชีพ, ศิลปะ, หรือคอมพิวเตอร์(ปฏิบัติ)", type: "voc" }
+                ]
+            },
+            {
+                question: "เมื่อเจอปัญหาหรือความท้าทาย คุณมักจะแก้ปัญหาด้วยวิธีใด?",
+                options: [
+                    { text: "หาสาเหตุของปัญหาด้วยหลักการและเหตุผล แล้วแก้ทีละจุด", type: "sci" },
+                    { text: "คำนวณความคุ้มค่า หรือวางแผนขั้นตอนอย่างเป็นระบบ", type: "artMath" },
+                    { text: "ปรึกษาหารือ เจรจา และใช้ทักษะการสื่อสารเพื่อหาทางออก", type: "artLang" },
+                    { text: "ลงมือทำเลย ลองผิดลองถูกจนกว่าจะสำเร็จ", type: "voc" }
+                ]
+            },
+            {
+                question: "ลักษณะการทำงานแบบไหนที่คุณคิดว่าใช่ตัวคุณ?",
+                options: [
+                    { text: "ทำงานในห้องแล็บ ศูนย์วิจัย หรือบริษัทเทคโนโลยี", type: "sci" },
+                    { text: "ทำงานในออฟฟิศ วิเคราะห์ข้อมูล หรือบริหารจัดการธุรกิจ", type: "artMath" },
+                    { text: "ทำงานที่ได้เดินทาง พบปะผู้คนหลากหลาย หรือประสานงานต่างประเทศ", type: "artLang" },
+                    { text: "ทำงานที่ได้ลงพื้นที่จริง ใช้ฝีมือ ทักษะ และความเชี่ยวชาญเฉพาะด้าน", type: "voc" }
+                ]
+            },
+            {
+                question: "อาชีพในฝันตอนเด็กๆ (หรือปัจจุบัน) ของคุณใกล้เคียงกับกลุ่มใดมากที่สุด?",
+                options: [
+                    { text: "หมอ, วิศวกร, นักวิทยาศาสตร์, นักบิน", type: "sci" },
+                    { text: "นักบัญชี, เจ้าของธุรกิจ, นักการธนาคาร", type: "artMath" },
+                    { text: "แอร์โฮสเตส, นักการทูต, ไกด์, นักเขียน", type: "artLang" },
+                    { text: "เชฟ, ช่างยนต์, ช่างภาพ, นักออกแบบ, โปรแกรมเมอร์สายปฏิบัติ", type: "voc" }
+                ]
+            }
+        ];
+
+        // Result Data Definitions
+        const resultsInfo = {
+            sci: {
+                title: "สายวิทย์ - คณิต",
+                icon: '<i class="fa-solid fa-flask text-blue-600"></i>',
+                color: "text-blue-600",
+                desc: "คุณเป็นคนมีเหตุผล ชอบตั้งคำถามและหาคำตอบด้วยกระบวนการคิดวิเคราะห์ คุณมีศักยภาพในการเรียนรู้เรื่องที่ซับซ้อน เหมาะมากกับการเรียนสายนี้ที่จะช่วยต่อยอดทักษะด้านการทดลองและตรรกะของคุณสู่สายอาชีพเฉพาะทาง",
+                advice: "ลองเข้าร่วมค่ายวิชาการ หรือโครงงานวิทยาศาสตร์ เพื่อค้นหาว่าตัวเองชอบสาขาไหนเป็นพิเศษ (เช่น ชีววิทยา หรือ ฟิสิกส์)"
+            },
+            artMath: {
+                title: "สายศิลป์ - คำนวณ",
+                icon: '<i class="fa-solid fa-chart-pie text-emerald-600"></i>',
+                color: "text-emerald-600",
+                desc: "คุณมีจุดเด่นด้านการจัดการและการวางแผน มีทักษะตัวเลขที่ดีควบคู่ไปกับการสื่อสาร สายนี้จะช่วยดึงศักยภาพการเป็นนักบริหาร หรือนักจัดการข้อมูลในตัวคุณออกมาได้อย่างเต็มที่",
+                advice: "ลองฝึกทำบัญชีรายรับรายจ่ายส่วนตัว หรือลองอ่านหนังสือเกี่ยวกับการทำธุรกิจเบื้องต้นดูสิ"
+            },
+            artLang: {
+                title: "สายศิลป์ - ภาษา",
+                icon: '<i class="fa-solid fa-earth-americas text-rose-500"></i>',
+                color: "text-rose-500",
+                desc: "คุณคือคนที่รักการสื่อสาร เปิดกว้าง และพร้อมเรียนรู้วัฒนธรรมใหม่ๆ สายภาษาจะเปิดโลกกว้างให้คุณ และสร้างความได้เปรียบในการทำงานในยุคโลกาภิวัตน์ได้อย่างมหาศาล",
+                advice: "ลองเลือกภาษาที่ 3 ที่สนใจ (เช่น จีน, ญี่ปุ่น, เกาหลี หรือฝรั่งเศส) และเริ่มเรียนพื้นฐานด้วยตัวเองผ่านแอปพลิเคชัน"
+            },
+            voc: {
+                title: "สายอาชีพ (ปวช.)",
+                icon: '<i class="fa-solid fa-screwdriver-wrench text-amber-500"></i>',
+                color: "text-amber-500",
+                desc: "คุณเป็นสายปฏิบัติ (Action-oriented) ชอบการลงมือทำ มากกว่าทฤษฎีบนหน้ากระดาษ การเลือกเรียนสายอาชีพจะตอบโจทย์ความถนัดของคุณ ทำให้คุณมีทักษะติดตัวพร้อมทำงานได้เร็วกว่าใคร",
+                advice: "ค้นหาวิทยาลัยอาชีวศึกษาใกล้บ้าน และสำรวจสาขาที่เปิดสอนว่ามีสาขาไหนตรงกับความชอบ เช่น ช่างยนต์ คหกรรม หรือคอมพิวเตอร์กราฟิก"
+            }
+        };
+
+        // Quiz State
+        let currentQuestionIndex = 0;
+        let answers = []; // Store selected option indices
+
+        // DOM Elements
+        const questionText = document.getElementById('question-text');
+        const optionsContainer = document.getElementById('options-container');
+        const nextBtn = document.getElementById('next-btn');
+        const prevBtn = document.getElementById('prev-btn');
+        const progressBar = document.getElementById('quiz-progress-bar');
+        const progressText = document.getElementById('quiz-progress-text');
+        const percentageText = document.getElementById('quiz-percentage');
+        
+        const quizContainer = document.getElementById('quiz-container');
+        const resultArea = document.getElementById('result-area');
+        const restartBtn = document.getElementById('restart-btn');
+
+        // Initialization
+        function initQuiz() {
+            currentQuestionIndex = 0;
+            answers = new Array(quizData.length).fill(null);
+            quizContainer.classList.remove('hidden');
+            resultArea.classList.add('hidden');
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            const currentQ = quizData[currentQuestionIndex];
+            questionText.textContent = currentQ.question;
+            
+            // Clear previous options
+            optionsContainer.innerHTML = '';
+            
+            // Generate options
+            currentQ.options.forEach((option, index) => {
+                const button = document.createElement('button');
+                button.className = 'w-full text-left p-4 rounded-xl border-2 border-slate-100 hover:border-primary hover:bg-indigo-50 transition-all font-medium text-slate-700 option-btn flex items-center group';
+                
+                // Check if already selected
+                if(answers[currentQuestionIndex] === index) {
+                    button.classList.add('selected');
+                }
+
+                button.innerHTML = `
+                    <div class="w-6 h-6 rounded-full border-2 ${answers[currentQuestionIndex] === index ? 'border-white' : 'border-slate-300 group-hover:border-primary'} flex items-center justify-center mr-4 flex-shrink-0">
+                        <div class="w-3 h-3 rounded-full ${answers[currentQuestionIndex] === index ? 'bg-white' : 'bg-transparent'}"></div>
+                    </div>
+                    <span>${option.text}</span>
+                `;
+                
+                button.onclick = () => selectOption(index);
+                optionsContainer.appendChild(button);
+            });
+
+            // Update UI State
+            updateProgress();
+            checkNextButtonState();
+            
+            if(currentQuestionIndex === 0) {
+                prevBtn.classList.add('hidden');
+            } else {
+                prevBtn.classList.remove('hidden');
+            }
+
+            if(currentQuestionIndex === quizData.length - 1) {
+                nextBtn.innerHTML = 'ดูผลลัพธ์ <i class="fa-solid fa-flag-checkered ml-2"></i>';
+                nextBtn.classList.replace('bg-primary', 'bg-secondary');
+                nextBtn.classList.replace('hover:bg-indigo-700', 'hover:bg-emerald-600');
+            } else {
+                nextBtn.innerHTML = 'ข้อต่อไป <i class="fa-solid fa-arrow-right ml-2"></i>';
+                nextBtn.classList.replace('bg-secondary', 'bg-primary');
+                nextBtn.classList.replace('hover:bg-emerald-600', 'hover:bg-indigo-700');
+            }
+        }
+
+        function selectOption(index) {
+            answers[currentQuestionIndex] = index;
+            // Re-render options to show selection
+            loadQuestion();
+        }
+
+        function checkNextButtonState() {
+            if(answers[currentQuestionIndex] !== null) {
+                nextBtn.disabled = false;
+            } else {
+                nextBtn.disabled = true;
+            }
+        }
+
+        function updateProgress() {
+            const currentNum = currentQuestionIndex + 1;
+            const totalNum = quizData.length;
+            const percentage = (currentNum / totalNum) * 100;
+            
+            progressText.textContent = `คำถามที่ ${currentNum} จาก ${totalNum}`;
+            progressBar.style.width = `${percentage}%`;
+            percentageText.textContent = `${Math.round(percentage)}%`;
+        }
+
+        function calculateResult() {
+            // Count score
+            const scores = { sci: 0, artMath: 0, artLang: 0, voc: 0 };
+            
+            answers.forEach((ansIndex, qIndex) => {
+                const type = quizData[qIndex].options[ansIndex].type;
+                scores[type]++;
+            });
+
+            // Find max score
+            let maxScore = 0;
+            let resultType = 'sci'; // Default
+            
+            for (const [type, score] of Object.entries(scores)) {
+                if (score > maxScore) {
+                    maxScore = score;
+                    resultType = type;
+                }
+            }
+
+            showResult(resultType);
+        }
+
+        function showResult(type) {
+            const data = resultsInfo[type];
+            
+            document.getElementById('result-icon').innerHTML = data.icon;
+            document.getElementById('result-title').textContent = data.title;
+            document.getElementById('result-title').className = `text-4xl font-bold mb-4 ${data.color}`;
+            document.getElementById('result-desc').textContent = data.desc;
+            document.getElementById('result-advice').textContent = data.advice;
+
+            quizContainer.classList.add('hidden');
+            resultArea.classList.remove('hidden');
+            
+            // Scroll to result slightly above
+            const quizSection = document.getElementById('quiz');
+            window.scrollTo({
+                top: quizSection.offsetTop - 80,
+                behavior: 'smooth'
+            });
+        }
+
+        // Event Listeners
+        nextBtn.addEventListener('click', () => {
+            if(currentQuestionIndex < quizData.length - 1) {
+                currentQuestionIndex++;
+                loadQuestion();
+            } else {
+                calculateResult();
+            }
+        });
+
+        prevBtn.addEventListener('click', () => {
+            if(currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                loadQuestion();
+            }
+        });
+
+        restartBtn.addEventListener('click', () => {
+            initQuiz();
+        });
+
+        // Start Quiz on load
+        initQuiz();
+
+    </script>
+</body>
+</html>
